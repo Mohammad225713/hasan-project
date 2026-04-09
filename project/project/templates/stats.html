@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Статистика{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📊 Статистика системы</h2>
+
+<div class="row mb-5">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Задание 1: Количество студентов по формам обучения</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded">
+                            <h1 class="display-4 text-primary">{{ daily_count }}</h1>
+                            <p class="lead">Дневная форма обучения</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded">
+                            <h1 class="display-4 text-warning">{{ evening_count }}</h1>
+                            <p class="lead">Вечерняя форма обучения</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded">
+                            <h1 class="display-4 text-info">{{ correspondence_count }}</h1>
+                            <p class="lead">Заочная форма обучения</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Задание 2: Информация о дисциплине</h5>
+            </div>
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('stats') }}" class="mb-4">
+                    <div class="input-group">
+                        <input type="text" name="discipline_name" class="form-control" placeholder="Введите название дисциплины" value="{{ request.args.get('discipline_name', '') }}">
+                        <button type="submit" class="btn btn-primary">Получить информацию</button>
+                    </div>
+                </form>
+                
+                {% if discipline_info %}
+                <div class="alert alert-success">
+                    <h5>Информация о дисциплине "{{ request.args.get('discipline_name') }}":</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li><strong>📖 Специальность:</strong> {{ discipline_info.specialty }}</li>
+                        <li><strong>⏰ Количество часов:</strong> {{ discipline_info.hours }} ч.</li>
+                        <li><strong>📝 Форма отчетности:</strong> {{ discipline_info.assessment_form }}</li>
+                        <li><strong>📚 Семестр:</strong> {{ discipline_info.semester }}</li>
+                    </ul>
+                </div>
+                {% elif request.args.get('discipline_name') %}
+                <div class="alert alert-warning">
+                    Дисциплина "{{ request.args.get('discipline_name') }}" не найдена в учебном плане.
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    Введите название дисциплины для получения информации о часах и форме отчетности.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">📈 Дополнительная статистика</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <canvas id="studentsChart" width="400" height="400"></canvas>
+                    </div>
+                    <div class="col-md-6">
+                        <canvas id="gradesChart" width="400" height="400"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Chart for students by study form
+const ctx1 = document.getElementById('studentsChart').getContext('2d');
+new Chart(ctx1, {
+    type: 'pie',
+    data: {
+        labels: ['Дневная', 'Вечерняя', 'Заочная'],
+        datasets: [{
+            data: [{{ daily_count }}, {{ evening_count }}, {{ correspondence_count }}],
+            backgroundColor: ['#0d6efd', '#ffc107', '#0dcaf0']
+        }]
+    },
+    options: {
+        responsive: true,
+        title: {
+            display: true,
+            text: 'Распределение студентов по формам обучения'
+        }
+    }
+});
+
+// Chart for grade distribution (example)
+const ctx2 = document.getElementById('gradesChart').getContext('2d');
+fetch('/grades')
+    .then(response => response.text())
+    .then(html => {
+        // This is simplified - in production you'd have an API endpoint
+        console.log('Grades chart would show grade distribution');
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Добавление студента{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">➕ Добавление нового студента</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-3">
+                        {{ form.last_name.label(class="form-label") }}
+                        {{ form.last_name(class="form-control" + (" is-invalid" if form.last_name.errors else "")) }}
+                        {% for error in form.last_name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.first_name.label(class="form-label") }}
+                        {{ form.first_name(class="form-control" + (" is-invalid" if form.first_name.errors else "")) }}
+                        {% for error in form.first_name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.patronymic.label(class="form-label") }}
+                        {{ form.patronymic(class="form-control") }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.enrollment_year.label(class="form-label") }}
+                        {{ form.enrollment_year(class="form-control" + (" is-invalid" if form.enrollment_year.errors else "")) }}
+                        {% for error in form.enrollment_year.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.study_form.label(class="form-label") }}
+                        {{ form.study_form(class="form-select" + (" is-invalid" if form.study_form.errors else "")) }}
+                        {% for error in form.study_form.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.group_name.label(class="form-label") }}
+                        {{ form.group_name(class="form-control" + (" is-invalid" if form.group_name.errors else "")) }}
+                        {% for error in form.group_name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        {{ form.submit(class="btn btn-success") }}
+                        <a href="{{ url_for('students') }}" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

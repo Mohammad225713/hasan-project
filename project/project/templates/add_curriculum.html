@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Добавление дисциплины в учебный план{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">➕ Добавление дисциплины в учебный план</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-3">
+                        {{ form.specialty_name.label(class="form-label") }}
+                        {{ form.specialty_name(class="form-control" + (" is-invalid" if form.specialty_name.errors else "")) }}
+                        {% for error in form.specialty_name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                        <small class="form-text text-muted">Если специальности нет в базе, она будет создана автоматически</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.discipline_name.label(class="form-label") }}
+                        {{ form.discipline_name(class="form-control" + (" is-invalid" if form.discipline_name.errors else "")) }}
+                        {% for error in form.discipline_name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form.semester.label(class="form-label") }}
+                                {{ form.semester(class="form-control" + (" is-invalid" if form.semester.errors else "")) }}
+                                {% for error in form.semester.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form.hours.label(class="form-label") }}
+                                {{ form.hours(class="form-control" + (" is-invalid" if form.hours.errors else "")) }}
+                                {% for error in form.hours.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.assessment_form.label(class="form-label") }}
+                        {{ form.assessment_form(class="form-select" + (" is-invalid" if form.assessment_form.errors else "")) }}
+                        {% for error in form.assessment_form.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        {{ form.submit(class="btn btn-success") }}
+                        <a href="{{ url_for('curriculum') }}" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

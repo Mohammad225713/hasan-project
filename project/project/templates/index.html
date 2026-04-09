@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Система учета успеваемости{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center">
+        <h1 class="display-4 mt-5">Добро пожаловать в систему учета успеваемости студентов</h1>
+        <p class="lead mt-3">Управление студентами, учебными планами и журналом успеваемости</p>
+        <hr class="my-4">
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">👨‍🎓 Студенты</h5>
+                <p class="card-text">Управление информацией о студентах: добавление, редактирование, удаление.</p>
+                <a href="{{ url_for('students') }}" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">📖 Учебный план</h5>
+                <p class="card-text">Управление дисциплинами, часами и формами отчетности.</p>
+                <a href="{{ url_for('curriculum') }}" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">📊 Журнал успеваемости</h5>
+                <p class="card-text">Ведение учета оценок студентов по дисциплинам.</p>
+                <a href="{{ url_for('grades') }}" class="btn btn-primary">Перейти</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">📈 Быстрая статистика</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <h3>{{ daily_count if daily_count is defined else '?' }}</h3>
+                        <p>Дневное отделение</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h3>{{ evening_count if evening_count is defined else '?' }}</h3>
+                        <p>Вечернее отделение</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h3>{{ correspondence_count if correspondence_count is defined else '?' }}</h3>
+                        <p>Заочное отделение</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
